@@ -1,8 +1,5 @@
-Vor langer Zeit war hier noch eine Straße, die niemand mehr kannte.
-Wer sie noch findet, findet sie als leere Fläche auf der Karte.
+Der Bestand beginnt vor der ersten Straße. Es gibt nur Reihen, Lücken und die Notizen dazwischen.
 
-Es wurden Bögen gemessen, die keiner je gebraucht hat.
-Die Zahlen blieben, die Zwecke gingen verloren.
+Eine Zeile wurde dreimal eingetragen und dreimal gestrichen. Übrig bleibt eine Nummer ohne Eintrag.
 
-Heute steht dort ein Gelände, das sich nach nichts richtet.
-Das ist kein Verlust, sondern eine Art von Ordnung.
+Wer den Verlauf nachvollziehen will, kommt an einem Stopp nicht vorbei: Dort wurde nicht geprüft, sondern nur abgeschrieben.

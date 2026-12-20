@@ -1,8 +1,5 @@
-Gemessen wird in Einheiten, die niemand benennen muss.
-Der Messapparat wacht, während der Betrieb ruht.
+Die Messung beginnt nicht mit dem Gerät, sondern mit der Frage, was als gleich gezählt wird.
 
-Drei Prozent der Werte fehlen. Sie werden nicht geschätzt,
-sondern als Lücke ausgewiesen, damit sie später gesehen werden.
+Zwei Werte liegen auseinander, weil eine Stunde als zwei gerechnet wurde. Die Differenz ist größer als der Messfehler.
 
-Ein Signal tritt auf, wenn der Betrieb endet.
-Dann ist es am lautesten, weil es die einzige Ruhe ist.
+Nach der Korrektur bleibt ein Rest, der keiner Quelle zugeordnet werden kann. Er wird dokumentiert, nicht eingeht.

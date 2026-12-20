@@ -1,5 +1,5 @@
-Die Messung beginnt nicht mit dem Gerät, sondern mit der Frage, was als gleich gezählt wird.
+Der Pegel wird regelmäßig geprüft, aber nicht immer gleich oft. Die Zeitabstände sind Teil des Messwerts.
 
-Zwei Werte liegen auseinander, weil eine Stunde als zwei gerechnet wurde. Die Differenz ist größer als der Messfehler.
+Ein Ausreißer wurde nicht entfernt, weil er plausibel schien, sondern weil er nachvollziehbar war.
 
-Nach der Korrektur bleibt ein Rest, der keiner Quelle zugeordnet werden kann. Er wird dokumentiert, nicht eingeht.
+Was fehlt, ist nicht bekannt. Es ist nur nicht nachgewiesen.

@@ -181,6 +181,63 @@
       overflow: hidden;
     }
 
+    /* --- content injection: text from content/*.md --- */
+    .panel__body .row {
+      display: block;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+      padding: 0.15rem 0;
+    }
+
+    .row__text {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      letter-spacing: 0.01em;
+      color: #cfd6d0;
+      white-space: normal;
+      overflow-wrap: break-word;
+    }
+
+    .row__text p {
+      margin: 0 0 0.55rem;
+    }
+
+    .row__text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .row__text a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    .row__text strong,
+    .row__text em {
+      color: var(--ink);
+    }
+
+    .row__text ul {
+      margin: 0 0 0.55rem;
+      padding-left: 1.1rem;
+    }
+
+    .row__text li {
+      margin: 0 0 0.25rem;
+    }
+
+    .row__text li:last-child {
+      margin-bottom: 0;
+    }
+
+    .row__text code {
+      font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(233, 239, 223, 0.08);
+      padding: 0.1em 0.35em;
+      border-radius: 2px;
+    }
+
     .row__bar {
       height: 100%;
       border-radius: 2px;
@@ -225,7 +282,11 @@
         </header>
         <div class="panel__body">
           <div class="row">
-            Lore Ipsum
+            <div class="row__text" data-register="past">
+          <p>Vor langer Zeit war hier noch eine Straße, die niemand mehr kannte. Wer sie noch findet, findet sie als leere Fläche auf der Karte.</p>
+          <p>Es wurden Bögen gemessen, die keiner je gebraucht hat. Die Zahlen blieben, die Zwecke gingen verloren.</p>
+          <p>Heute steht dort ein Gelände, das sich nach nichts richtet. Das ist kein Verlust, sondern eine Art von Ordnung.</p>
+        </div>
           </div>
         </div>
       </section>
@@ -238,7 +299,11 @@
         </header>
         <div class="panel__body">
           <div class="row">
-          Lore Ipsum
+            <div class="row__text" data-register="science">
+          <p>Gemessen wird in Einheiten, die niemand benennen muss. Der Messapparat wacht, während der Betrieb ruht.</p>
+          <p>Drei Prozent der Werte fehlen. Sie werden nicht geschätzt, sondern als Lücke ausgewiesen, damit sie später gesehen werden.</p>
+          <p>Ein Signal tritt auf, wenn der Betrieb endet. Dann ist es am lautesten, weil es die einzige Ruhe ist.</p>
+        </div>
           </div>
         </div>
       </section>
@@ -251,7 +316,11 @@
         </header>
         <div class="panel__body">
           <div class="row">
-    Lore Ipsum
+            <div class="row__text" data-register="fiction">
+          <p>Die Figuren kennen die Straße nicht, die sie gehen. Sie gehen sie trotzdem, jeden Tag, und niemand fragt warum.</p>
+          <p>Ein Protokoll beschreibt eine Szene, die nie stattgefunden hat. Es ist die einzige Quelle, die sich zuverlässig erinnert.</p>
+          <p>Was geschrieben wird, wird wahr. Was fehlt, bleibt offen.</p>
+        </div>
           </div>
         </div>
       </section>
@@ -261,5 +330,93 @@
       <p class="note">KIZETTE ist ein künstlerisches Projekt und ein Experiment – kein Produkt. Alle Werte sind Beispiel- und Testdaten.</p>
     </footer>
   </div>
+
+  <script>
+  // Liest die Texte aus content/*.md und setzt sie in die Panels.
+  // Der Rest der Seite bleibt unverändert; es wird nur .row__text gefüllt.
+  const REGISTERS = [
+    { id: "past", file: "content/01-past.md", panel: "panel-past" },
+    { id: "science", file: "content/02-science.md", panel: "panel-science" },
+    { id: "fiction", file: "content/03-fiction.md", panel: "panel-fiction" }
+  ];
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>]/g, (c) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;"
+    }[c]));
+  }
+
+  // Kleiner Markdown-Teil: Absätze, Listen, **fett**, *kursiv*, `Code`, [Link](url)
+  function renderMarkdown(text) {
+    const safe = escapeHtml(text);
+    const lines = safe.split(/\r?\n/);
+    const blocks = [];
+    let buffer = [];
+
+    const flush = () => {
+      if (!buffer.length) return;
+      const inline = buffer.join(" ")
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+        .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
+      blocks.push("<p>" + inline + "</p>");
+      buffer = [];
+    };
+
+    for (const line of lines) {
+      const t = line.trim();
+
+      // Liste
+      if (/^[-*]\s+/.test(t)) {
+        flush();
+        const items = [];
+        while (lines.length && /^[-*]\s+/.test((lines[0] || "").trim())) {
+          items.push(lines.shift().trim().replace(/^[-*]\s+/, ""));
+        }
+        const lis = items.map((li) =>
+          "<li>" + li
+            .replace(/`([^`]+)`/g, "<code>$1</code>")
+            .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+            .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+            .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>') + "</li>"
+        );
+        blocks.push("<ul>" + lis.join("") + "</ul>");
+        continue;
+      }
+
+      if (!t) {
+        flush();
+      } else {
+        buffer.push(t);
+      }
+    }
+    flush();
+    return blocks.join("\n");
+  }
+
+  async function loadRegister(def) {
+    const slot = document.querySelector('[data-register="' + def.id + '"]');
+    if (!slot) return;
+    try {
+      const res = await fetch(def.file, { cache: "no-cache" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const text = (await res.text()).trim();
+      slot.innerHTML = renderMarkdown(text);
+      slot.removeAttribute("aria-busy");
+    } catch (err) {
+      slot.innerHTML = "";
+      slot.setAttribute("role", "status");
+      const p = document.createElement("p");
+      p.textContent = "Text konnte nicht geladen werden (" + def.file + ").";
+      slot.appendChild(p);
+      console.error("KIZETTE:", def.id, err);
+    }
+  }
+
+  Promise.all(REGISTERS.map(loadRegister)).catch((e) => console.error(e));
+</script>
 </body>
 </html>

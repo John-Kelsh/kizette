@@ -1,13 +1,13 @@
-<!doctype html>
-<html lang="de">
-<head>
-  <meta charset="utf-8">
+<!DOCTYPE html>
+<!-- saved from url=(0037)https://john-kelsh.github.io/kizette/ -->
+<html lang="de"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070a0c">
   <title>KIZETTE – past / science / fiction</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./kizette_original_files/css2" rel="stylesheet">
   <style>
     :root {
       --bg: #070a0c;
@@ -278,15 +278,11 @@
         <header class="panel__head">
           <span class="panel__index">01</span>
           <h2 class="panel__title" id="panel-past">past</h2>
-          <span class="panel__meta">Vergangenheit · Archiv</span>
+          <span class="panel__meta">Vergangenheit · Erinnerung</span>
         </header>
         <div class="panel__body">
           <div class="row">
-            <div class="row__text" data-register="past">
-          <p>Vor langer Zeit war hier noch eine Straße, die niemand mehr kannte. Wer sie noch findet, findet sie als leere Fläche auf der Karte.</p>
-          <p>Es wurden Bögen gemessen, die keiner je gebraucht hat. Die Zahlen blieben, die Zwecke gingen verloren.</p>
-          <p>Heute steht dort ein Gelände, das sich nach nichts richtet. Das ist kein Verlust, sondern eine Art von Ordnung.</p>
-        </div>
+            <div class="row__text" id="past" data-register="past">... past ...</div>
           </div>
         </div>
       </section>
@@ -295,15 +291,11 @@
         <header class="panel__head">
           <span class="panel__index">02</span>
           <h2 class="panel__title" id="panel-science">science</h2>
-          <span class="panel__meta">Gegenwart · Messung</span>
+          <span class="panel__meta">Gegenwart · Wahrnehmung</span>
         </header>
         <div class="panel__body">
           <div class="row">
-            <div class="row__text" data-register="science">
-          <p>Gemessen wird in Einheiten, die niemand benennen muss. Der Messapparat wacht, während der Betrieb ruht.</p>
-          <p>Drei Prozent der Werte fehlen. Sie werden nicht geschätzt, sondern als Lücke ausgewiesen, damit sie später gesehen werden.</p>
-          <p>Ein Signal tritt auf, wenn der Betrieb endet. Dann ist es am lautesten, weil es die einzige Ruhe ist.</p>
-        </div>
+            <div class="row__text" id="science" data-register="science">... science ...</div>
           </div>
         </div>
       </section>
@@ -316,11 +308,7 @@
         </header>
         <div class="panel__body">
           <div class="row">
-            <div class="row__text" data-register="fiction">
-          <p>Die Figuren kennen die Straße nicht, die sie gehen. Sie gehen sie trotzdem, jeden Tag, und niemand fragt warum.</p>
-          <p>Ein Protokoll beschreibt eine Szene, die nie stattgefunden hat. Es ist die einzige Quelle, die sich zuverlässig erinnert.</p>
-          <p>Was geschrieben wird, wird wahr. Was fehlt, bleibt offen.</p>
-        </div>
+            <div class="row__text" id="fiction" data-register="fiction">... fiction ...</div>
           </div>
         </div>
       </section>
@@ -331,92 +319,17 @@
     </footer>
   </div>
 
-  <script>
-  // Liest die Texte aus content/*.md und setzt sie in die Panels.
-  // Der Rest der Seite bleibt unverändert; es wird nur .row__text gefüllt.
-  const REGISTERS = [
-    { id: "past", file: "content/01-past.md", panel: "panel-past" },
-    { id: "science", file: "content/02-science.md", panel: "panel-science" },
-    { id: "fiction", file: "content/03-fiction.md", panel: "panel-fiction" }
-  ];
+     <script>
+        async function ladeText(datei, element) {
+            const response = await fetch(datei);
+            const text = await response.text();
 
-  function escapeHtml(str) {
-    return str.replace(/[&<>]/g, (c) => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;"
-    }[c]));
-  }
-
-  // Kleiner Markdown-Teil: Absätze, Listen, **fett**, *kursiv*, `Code`, [Link](url)
-  function renderMarkdown(text) {
-    const safe = escapeHtml(text);
-    const lines = safe.split(/\r?\n/);
-    const blocks = [];
-    let buffer = [];
-
-    const flush = () => {
-      if (!buffer.length) return;
-      const inline = buffer.join(" ")
-        .replace(/`([^`]+)`/g, "<code>$1</code>")
-        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-        .replace(/\*([^*]+)\*/g, "<em>$1</em>")
-        .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
-      blocks.push("<p>" + inline + "</p>");
-      buffer = [];
-    };
-
-    for (const line of lines) {
-      const t = line.trim();
-
-      // Liste
-      if (/^[-*]\s+/.test(t)) {
-        flush();
-        const items = [];
-        while (lines.length && /^[-*]\s+/.test((lines[0] || "").trim())) {
-          items.push(lines.shift().trim().replace(/^[-*]\s+/, ""));
+            document.getElementById(element).innerText = text;
         }
-        const lis = items.map((li) =>
-          "<li>" + li
-            .replace(/`([^`]+)`/g, "<code>$1</code>")
-            .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-            .replace(/\*([^*]+)\*/g, "<em>$1</em>")
-            .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>') + "</li>"
-        );
-        blocks.push("<ul>" + lis.join("") + "</ul>");
-        continue;
-      }
 
-      if (!t) {
-        flush();
-      } else {
-        buffer.push(t);
-      }
-    }
-    flush();
-    return blocks.join("\n");
-  }
+        ladeText('./content/01-past.md', 'past');
+        ladeText('./content/02-science.md', 'science');
+        ladeText('./content/03-fiction.md', 'fiction');
+    </script>
 
-  async function loadRegister(def) {
-    const slot = document.querySelector('[data-register="' + def.id + '"]');
-    if (!slot) return;
-    try {
-      const res = await fetch(def.file, { cache: "no-cache" });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const text = (await res.text()).trim();
-      slot.innerHTML = renderMarkdown(text);
-      slot.removeAttribute("aria-busy");
-    } catch (err) {
-      slot.innerHTML = "";
-      slot.setAttribute("role", "status");
-      const p = document.createElement("p");
-      p.textContent = "Text konnte nicht geladen werden (" + def.file + ").";
-      slot.appendChild(p);
-      console.error("KIZETTE:", def.id, err);
-    }
-  }
-
-  Promise.all(REGISTERS.map(loadRegister)).catch((e) => console.error(e));
-</script>
-</body>
-</html>
+</body></html>

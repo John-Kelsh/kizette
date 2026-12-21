@@ -1,3 +1,3 @@
-Der letzte Zug der Nacht fuhr ohne Züge. Am Bahnsteig stand eine Frau mit einem Koffer, der noch doppelt so schwer war wie zuvor; sie fragte nach einem Gleis, das auf keiner Karte zu finden war. Die Schaffnerin antwortete mit einem Datum aus dem kommenden Jahr, und die Frau nickte, weil das einzige Versprechen war, das sie heute nicht widerlegen konnte.
+Der letzte Bus der Stadt fuhr in eine Richtung, die auf keiner Karte war. Der Fahrer sagte, das Revier sei schon wieder abgerissen worden, aber die Straße unter ihnen war noch zu spuren; sie führte nur vorbei, nicht hindurch. Am nächsten Halt stieg niemand aus.
 
-Später blieb die Straße stehen, obwohl die Stadt weiterlief. Wer sie betrat, merkte es erst, wenn ihr Atem aufhörte, laut zu werden. Am nächsten Morgen war der Bahnsteig leer, und der Koffer lag da, genau dort, wo niemand ihn hingelegt hatte.
+Wer den Bus nachts verpasste, wartete an derselben Haltestelle und bemerkte nicht, dass die Schilder dort nur noch auf eine Nummer zeigten, die es noch nicht gab. Die Stadt lebte weiter, aber die Uhr in der Tasche blieb nach einiger Zeit auf dem alten Zeitplan stehen.

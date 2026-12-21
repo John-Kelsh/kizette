@@ -1,7 +1,3 @@
-Die Figuren kennen die Straße nicht, die sie gehen.
-Sie gehen sie trotzdem, jeden Tag, und niemand fragt warum.
+Der letzte Zug der Nacht fuhr ohne Züge. Am Bahnsteig stand eine Frau mit einem Koffer, der noch doppelt so schwer war wie zuvor; sie fragte nach einem Gleis, das auf keiner Karte zu finden war. Die Schaffnerin antwortete mit einem Datum aus dem kommenden Jahr, und die Frau nickte, weil das einzige Versprechen war, das sie heute nicht widerlegen konnte.
 
-Ein Protokoll beschreibt eine Szene, die nie stattgefunden hat.
-Es ist die einzige Quelle, die sich zuverlässig erinnert.
-
-Was geschrieben wird, wird wahr. Was fehlt, bleibt offen.
+Später blieb die Straße stehen, obwohl die Stadt weiterlief. Wer sie betrat, merkte es erst, wenn ihr Atem aufhörte, laut zu werden. Am nächsten Morgen war der Bahnsteig leer, und der Koffer lag da, genau dort, wo niemand ihn hingelegt hatte.

@@ -1,5 +1,3 @@
-Der Pegel wird regelmäßig geprüft, aber nicht immer gleich oft. Die Zeitabstände sind Teil des Messwerts.
+Die Messung wurde an drei Tagen wiederholt, jeweils zu verschiedenen Uhrzeiten, um die tägliche Schwankung zu erfassen. Die Streuung war geringer als erwartet, aber die Referenz, gegen die gerechnet wurde, war selbst unsicher. Deshalb wurde der Wert nicht als genau bezeichnet, sondern als beobachtet.
 
-Ein Ausreißer wurde nicht entfernt, weil er plausibel schien, sondern weil er nachvollziehbar war.
-
-Was fehlt, ist nicht bekannt. Es ist nur nicht nachgewiesen.
+Ein zweiter Versuch ergab eine Differenz in der zweiten Nachkommastelle. Die Auswertung blieb zunächst ohne Kommentar, solange die Differenz nicht wieder auftrat. Wochen später trat sie auf, und diesmal wurde der Befund dokumentiert, ohne dass jemand wusste, warum er jetzt wichtig war.

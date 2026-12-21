@@ -1,5 +1,3 @@
-Der Bestand beginnt vor der ersten Straße. Es gibt nur Reihen, Lücken und die Notizen dazwischen .....
+Im Herbst eines Jahres, das in keiner Chronik stand, wurde ein Bach umbenannt, obwohl niemand wusste, wer es getan hatte. Die Dorfleute nannten ihn weiter so, als hätte der Name immer schon dort gestanden. Auf den Karten erschien der neue Name erst, nachdem der alte längst vergessen war.
 
-Eine Zeile wurde dreimal eingetragen und dreimal gestrichen. Übrig bleibt eine Nummer ohne Eintrag.
-
-Wer den Verlauf nachvollziehen will, kommt an einem Stopp nicht vorbei: Dort wurde nicht geprüft, sondern nur abgeschrieben.
+Ein Briefträger fuhr jeden Tag die gleiche Runde, auch wenn die Häuser leer waren. Er trug keine Briefe, nur eine Liste der Namen, die er nicht mehr schreiben durfte. Am Ende der Straße blieb er stehen und wartete auf eine Antwort, die nie kam.
